@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aisha Muhammad Nuruddeen · AI & Software Engineer</title>
+<meta name="description" content="Portfolio of Aisha Muhammad Nuruddeen: NLP for African languages, retrieval-augmented generation, and iOS and web apps.">
+<style>
+  :root {
+    --ink: #14201b; --ink2: #4a5a53; --muted: #7b8a83; --line: #dfe6e2;
+    --bg: #ffffff; --soft: #f3f7f4; --green: #0b3d2e; --green2: #13654b; --accent: #e8743b;
+    --radius: 16px; --max: 1080px;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.6; font-size: 17px; }
+  a { color: var(--green2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .logo { font-family: var(--serif); font-weight: 700; font-size: 20px; color: var(--green); white-space: nowrap; }
+  nav .links a { color: var(--ink2); margin-left: 24px; font-size: 15px; }
+
+  header.hero { background: var(--green); color: #fff; padding: 96px 0 88px; }
+  .hero .eyebrow { color: #9fd3bd; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(40px, 6vw, 64px); line-height: 1.08; margin: 14px 0 20px; font-weight: 700; }
+  .hero p { font-size: 20px; color: #d6ebe2; max-width: 680px; margin: 0 0 32px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { border: 1px solid #5f9c86; color: #fff; margin-left: 10px; }
+  .btn:hover { text-decoration: none; opacity: .92; }
+  .stats { display: flex; gap: 48px; margin-top: 56px; flex-wrap: wrap; }
+  .stat b { display: block; font-family: var(--serif); font-size: 36px; color: #fff; }
+  .stat span { font-size: 14px; color: #9fd3bd; }
+
+  section { padding: 88px 0; }
+  section.alt { background: var(--soft); }
+  h2 { font-family: var(--serif); font-size: 36px; margin: 0 0 8px; color: var(--green); }
+  .lead { color: var(--ink2); margin: 0 0 40px; max-width: 640px; }
+
+  .project { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; margin-bottom: 32px; }
+  .project:nth-child(even) .visual { order: 2; }
+  .project h3 { font-family: var(--serif); font-size: 28px; margin: 6px 0 10px; line-height: 1.2; }
+  .tag { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  .project p { color: var(--ink2); margin: 0 0 14px; }
+  .project ul { margin: 0 0 18px; padding-left: 20px; color: var(--ink2); }
+  .project li { margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--soft); color: var(--green); border: 1px solid var(--line); }
+  .project .links a { font-weight: 600; margin-right: 18px; font-size: 15px; }
+  .visual { border-radius: 12px; overflow: hidden; background: var(--soft); border: 1px solid var(--line); }
+  .visual img { display: block; width: 100%; height: auto; }
+
+  /* RAG pipeline drawn in HTML */
+  .pipe { padding: 28px 22px; display: grid; gap: 10px; font-size: 14px; }
+  .pipe .row { display: flex; gap: 10px; justify-content: center; }
+  .node { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-align: center; flex: 1; max-width: 220px; }
+  .node b { display: block; color: var(--green); font-size: 14px; }
+  .node small { color: var(--muted); }
+  .node.hl { background: var(--green); border-color: var(--green); }
+  .node.hl b, .node.hl small { color: #fff; }
+  .arrow { text-align: center; color: var(--muted); font-size: 18px; line-height: 1; }
+  .metric { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+  .metric div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 16px; text-align: center; }
+  .metric b { font-family: var(--serif); font-size: 22px; color: var(--accent); display: block; }
+  .metric small { color: var(--muted); }
+
+  /* phone mock for the iOS app */
+  .phone-stage { padding: 30px; display: flex; justify-content: center; }
+  .phone { width: 240px; border-radius: 34px; background: #0f1714; padding: 10px; box-shadow: 0 18px 40px rgba(11,61,46,.18); }
+  .screen { background: #f4f7f5; border-radius: 26px; padding: 18px 14px; font-size: 11px; color: var(--ink); }
+  .screen .hi { font-weight: 700; font-size: 13px; margin-bottom: 10px; }
+  .wallet { background: linear-gradient(135deg, #13654b, #0b3d2e); color: #fff; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .wallet small { color: #a8dcc6; }
+  .wallet b { display: block; font-size: 20px; margin-top: 2px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .grid4 div { background: #fff; border-radius: 10px; padding: 8px 2px; text-align: center; font-size: 9px; color: var(--ink2); }
+  .grid4 i { display: block; width: 18px; height: 18px; border-radius: 50%; margin: 0 auto 4px; font-style: normal; }
+  .tx { background: #fff; border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .tx .neg { color: #c0392b; } .tx .pos { color: #13854f; }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .skill { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .skill h4 { margin: 0 0 10px; color: var(--green); font-size: 17px; }
+  .skill p { margin: 0; color: var(--ink2); font-size: 15px; }
+
+  .contact { text-align: center; }
+  .contact p { color: var(--ink2); margin: 0 auto 28px; max-width: 560px; }
+  .contact .btn.ghost { color: var(--green); border-color: var(--green2); }
+  .contact .btn { margin: 6px 4px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 820px) {
+    .project { grid-template-columns: 1fr; padding: 22px; }
+    .project:nth-child(even) .visual { order: 0; }
+    .skills { grid-template-columns: 1fr; }
+    nav .links a { margin-left: 12px; font-size: 14px; }
+    nav .logo { font-size: 17px; }
+    .stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="logo">Aisha M. Nuruddeen</span>
+    <span class="links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI &amp; Software Engineer</div>
+    <h1>Aisha Muhammad Nuruddeen</h1>
+    <p>I build AI systems that work for real people: NLP for African languages, retrieval-augmented question answering, and the mobile and web apps that put them in people's hands.</p>
+    <a class="btn primary" href="#projects">See my work</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/aisha-nuruddeen-23b8b5452">LinkedIn</a>
+    <div class="stats">
+      <div class="stat"><b>88.8</b><span>F1 on Hausa news topics</span></div>
+      <div class="stat"><b>1.00</b><span>RAG retrieval recall@5</span></div>
+      <div class="stat"><b>4</b><span>shipped projects below</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">From research replication to working apps, each with code you can run.</p>
+
+    <article class="project">
+      <div class="visual"><img src="assets/hausa.jpg" alt="Hausa topic classifier predicting sports (Wasanni) with topic probabilities"></div>
+      <div>
+        <span class="tag">NLP · African languages</span>
+        <h3>Hausa News Topic Classifier</h3>
+        <p>Reads Hausa news and sorts it into 7 topics, with a web app that compares 6 models side by side.</p>
+        <ul>
+          <li>Replicated the MasakhaNEWS benchmark (IJCNLP-AACL 2023) to within 1.2 points</li>
+          <li>Built 3 feature methods (c-TF-IDF, BERTopic, Model2Vec) × 2 classifiers (SVM, FastKAN)</li>
+          <li>Raised weighted F1 from 86.7 to 88.8 with CPU-only models</li>
+          <li>Found that encoders trained on Hausa text beat a large pretrained multilingual model</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">BERTopic</span><span class="chip">Gradio</span></div>
+        <div class="links"><a href="https://github.com/ayshamnur/hausa-news-topic-classifier">View code →</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="visual">
+        <div class="pipe" role="img" aria-label="RAG pipeline: question goes to dense and BM25 search, fused with reciprocal-rank fusion, then a grounded LLM answer with citations">
+          <div class="row"><div class="node"><b>Question</b><small>FastAPI /query</small></div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="node"><b>Dense search</b><small>Chroma + MiniLM</small></div><div class="node"><b>BM25 search</b><small>lexical</small></div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="node"><b>Reciprocal-rank fusion</b><small>top-k passages</small></div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="node hl"><b>Grounded answer</b><small>with citations</small></div></div>
+          <div class="metric"><div><b>1.00</b><small>recall@5</small></div><div><b>7 ms</b><small>retrieval latency</small></div></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Retrieval-augmented generation</span>
+        <h3>RAG Research Assistant</h3>
+        <p>Question answering over machine learning papers, built end to end: hybrid retrieval, grounded generation and a real evaluation harness.</p>
+        <ul>
+          <li>Hybrid retrieval: dense embeddings + BM25, fused with reciprocal-rank fusion</li>
+          <li>Answers only from retrieved passages, with citations, and says when the corpus lacks the answer</li>
+          <li>Evaluated on 15 hand-labelled questions: recall@5 = 1.00</li>
+        </ul>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">ChromaDB</span><span class="chip">sentence-transformers</span><span class="chip">rank_bm25</span><span class="chip">Docker</span></div>
+        <div class="links"><a href="https://github.com/ayshamnur/rag-research-assistant">View code →</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="visual">
+        <div class="phone-stage" role="img" aria-label="Illustration of the Welcome Lab app home screen with wallet balance, services and transactions">
+          <div class="phone"><div class="screen">
+            <div class="hi">Good evening, Aisha 👋</div>
+            <div class="wallet"><small>Wallet balance</small><b>₦5,200</b></div>
+            <div class="grid4">
+              <div><i style="background:#13654b"></i>Airtime</div><div><i style="background:#2f80ed"></i>Data</div>
+              <div><i style="background:#f2994a"></i>Power</div><div><i style="background:#9b51e0"></i>Cable</div>
+            </div>
+            <div class="tx"><span>MTN Airtime</span><span class="neg">-₦500</span></div>
+            <div class="tx"><span>Wallet Funded</span><span class="pos">+₦10,000</span></div>
+            <div class="tx"><span>Glo Data 2GB</span><span class="neg">-₦1,200</span></div>
+          </div></div>
+        </div>
+      </div>
+      <div>
+        <span class="tag">iOS · SwiftUI</span>
+        <h3>Welcome Lab: Fintech Super-App</h3>
+        <p>A prototype of a Nigerian payments app: wallet, airtime, data, electricity, cable TV and transfers in one place.</p>
+        <ul>
+          <li>10 services, each with its own form, then a 4-digit PIN pad and a success screen</li>
+          <li>Searchable, filterable transaction history and an editable profile</li>
+          <li>MVVM architecture with a single reusable payment flow</li>
+        </ul>
+        <div class="chips"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">MVVM</span><span class="chip">iOS 17</span></div>
+        <div class="links"><a href="https://github.com/ayshamnur/welcome-lab">View code →</a></div>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="visual"><img src="assets/habit.jpg" alt="Habit tracker calendar with completed days marked"></div>
+      <div>
+        <span class="tag">Web · JavaScript</span>
+        <h3>Habit Tracker</h3>
+        <p>A small calendar habit tracker in plain HTML, CSS and JavaScript, with no frameworks.</p>
+        <ul>
+          <li>Month navigation; tap a day to mark it done</li>
+          <li>Live streak and best-streak counts</li>
+          <li>Progress saved in the browser</li>
+        </ul>
+        <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+        <div class="links"><a href="https://ayshamnur.github.io/habit-tracker/">Try it →</a><a href="https://github.com/ayshamnur/habit-tracker">View code →</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills" class="alt">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">What I use to take an idea from a notebook to something people can use.</p>
+    <div class="skills">
+      <div class="skill"><h4>Machine learning &amp; NLP</h4><p>Python, PyTorch, scikit-learn, text classification, embeddings, topic modelling (BERTopic), retrieval and RAG, evaluation design, replicating research papers.</p></div>
+      <div class="skill"><h4>Backend &amp; tooling</h4><p>FastAPI, ChromaDB, sentence-transformers, Gradio, Docker, Git, Google Colab, Hugging Face.</p></div>
+      <div class="skill"><h4>Apps &amp; front end</h4><p>Swift and SwiftUI (MVVM), JavaScript, HTML and CSS, with Flutter in progress.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm open to roles, collaborations and research on AI, especially language technology for African languages.</p>
+    <a class="btn primary" href="mailto:Ayshamnur04@gmail.com">Ayshamnur04@gmail.com</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/aisha-nuruddeen-23b8b5452">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/ayshamnur">GitHub</a>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Aisha Muhammad Nuruddeen</div></footer>
+</body>
+</html>
