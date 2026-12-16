@@ -70,6 +70,17 @@
   .metric b { font-family: var(--serif); font-size: 22px; color: var(--accent); display: block; }
   .metric small { color: var(--muted); }
 
+  /* results bars */
+  .bars { padding: 28px 24px; font-size: 14px; }
+  .bars-title { font-weight: 700; color: var(--green); margin-bottom: 14px; }
+  .bar { display: grid; grid-template-columns: 150px minmax(0,1fr) 48px; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .bar .lbl { color: var(--ink2); }
+  .bar .track { height: 14px; background: #fff; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .track i { display: block; height: 100%; background: #9fbfb2; }
+  .bar.best .track i { background: var(--green2); }
+  .bar.best .lbl, .bar.best .val { color: var(--green); font-weight: 700; }
+  .bar .val { text-align: right; font-variant-numeric: tabular-nums; }
+
   /* phone mock for the iOS app */
   .phone-stage { padding: 30px; display: flex; justify-content: center; }
   .phone { width: 240px; border-radius: 34px; background: #0f1714; padding: 10px; box-shadow: 0 18px 40px rgba(11,61,46,.18); }
@@ -99,6 +110,8 @@
     .project { grid-template-columns: 1fr; padding: 22px; }
     .project:nth-child(even) .visual { order: 0; }
     .skills { grid-template-columns: 1fr; }
+    .bar { grid-template-columns: minmax(0,1fr) 48px; row-gap: 4px; }
+    .bar .track { grid-column: 1 / -1; grid-row: 2; }
     nav .links a { margin-left: 12px; font-size: 14px; }
     nav .logo { font-size: 17px; }
     .stats { gap: 28px; }
@@ -118,7 +131,7 @@
   <div class="wrap">
     <div class="eyebrow">AI &amp; Software Engineer</div>
     <h1>Aisha Muhammad Nuruddeen</h1>
-    <p>I build AI systems that work for real people: NLP for African languages, retrieval-augmented question answering, and the mobile and web apps that put them in people's hands.</p>
+    <p>I build AI systems that work for real people: NLP for African languages, retrieval-augmented question answering, big data pipelines and machine learning for healthcare.</p>
     <a class="btn primary" href="#projects">See my work</a>
     <a class="btn ghost" href="https://www.linkedin.com/in/aisha-nuruddeen-23b8b5452">LinkedIn</a>
     <div class="stats">
@@ -132,7 +145,7 @@
 <section id="projects">
   <div class="wrap">
     <h2>Projects</h2>
-    <p class="lead">From research replication to working apps, each with code you can run.</p>
+    <p class="lead">From research replication to big data pipelines, each with code you can run.</p>
 
     <article class="project">
       <div class="visual"><img src="assets/hausa.jpg" alt="Hausa topic classifier predicting sports (Wasanni) with topic probabilities"></div>
@@ -180,47 +193,52 @@
 
     <article class="project">
       <div class="visual">
-        <div class="phone-stage" role="img" aria-label="Illustration of the Welcome Lab app home screen with wallet balance, services and transactions">
-          <div class="phone"><div class="screen">
-            <div class="hi">Good evening, Aisha 👋</div>
-            <div class="wallet"><small>Wallet balance</small><b>₦5,200</b></div>
-            <div class="grid4">
-              <div><i style="background:#13654b"></i>Airtime</div><div><i style="background:#2f80ed"></i>Data</div>
-              <div><i style="background:#f2994a"></i>Power</div><div><i style="background:#9b51e0"></i>Cable</div>
-            </div>
-            <div class="tx"><span>MTN Airtime</span><span class="neg">-₦500</span></div>
-            <div class="tx"><span>Wallet Funded</span><span class="pos">+₦10,000</span></div>
-            <div class="tx"><span>Glo Data 2GB</span><span class="neg">-₦1,200</span></div>
-          </div></div>
+        <div class="pipe" role="img" aria-label="Big data pipeline: Riiid interaction logs stream through Kafka into MongoDB, Spark MLlib trains a prediction model, and a Streamlit dashboard shows the results">
+          <div class="row"><div class="node"><b>Riiid logs</b><small>101M interactions</small></div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="node"><b>Apache Kafka</b><small>streaming ingestion</small></div><div class="node"><b>MongoDB</b><small>storage</small></div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="node"><b>Spark MLlib</b><small>feature engineering + model training</small></div></div>
+          <div class="arrow">↓</div>
+          <div class="row"><div class="node hl"><b>Streamlit dashboard</b><small>student performance predictions</small></div></div>
         </div>
       </div>
       <div>
-        <span class="tag">iOS · SwiftUI</span>
-        <h3>Welcome Lab: Fintech Super-App</h3>
-        <p>A prototype of a Nigerian payments app: wallet, airtime, data, electricity, cable TV and transfers in one place.</p>
+        <span class="tag">Big data · Machine learning</span>
+        <h3>Student Performance Big Data Pipeline</h3>
+        <p>An end-to-end pipeline that predicts student performance from the Riiid education dataset, at a scale of 101 million records.</p>
         <ul>
-          <li>10 services, each with its own form, then a 4-digit PIN pad and a success screen</li>
-          <li>Searchable, filterable transaction history and an editable profile</li>
-          <li>MVVM architecture with a single reusable payment flow</li>
+          <li>Streams interaction data through Apache Kafka into MongoDB</li>
+          <li>Trains a prediction model with Spark MLlib</li>
+          <li>Shows the results in an interactive Streamlit dashboard</li>
         </ul>
-        <div class="chips"><span class="chip">Swift</span><span class="chip">SwiftUI</span><span class="chip">MVVM</span><span class="chip">iOS 17</span></div>
-        <div class="links"><a href="https://github.com/ayshamnur/welcome-lab">View code →</a></div>
+        <div class="chips"><span class="chip">Apache Kafka</span><span class="chip">MongoDB</span><span class="chip">Apache Spark</span><span class="chip">Streamlit</span><span class="chip">Python</span></div>
+        <div class="links"><a href="https://github.com/ayshamnur/coen876-riiid">View code →</a></div>
       </div>
     </article>
 
     <article class="project">
-      <div class="visual"><img src="assets/habit.jpg" alt="Habit tracker calendar with completed days marked"></div>
+      <div class="visual">
+        <div class="bars" role="img" aria-label="Test F1-score by model: Logistic Regression 0.985, SVM 0.984, Random Forest 0.984, K-Nearest Neighbours 0.951, Decision Tree 0.877">
+          <div class="bars-title">Test F1-score by model</div>
+          <div class="bar"><span class="lbl">Logistic Regression</span><span class="track"><i style="width:98.5%"></i></span><span class="val">0.985</span></div>
+          <div class="bar best"><span class="lbl">SVM (selected)</span><span class="track"><i style="width:98.4%"></i></span><span class="val">0.984</span></div>
+          <div class="bar"><span class="lbl">Random Forest</span><span class="track"><i style="width:98.4%"></i></span><span class="val">0.984</span></div>
+          <div class="bar"><span class="lbl">K-Nearest Neighbours</span><span class="track"><i style="width:95.1%"></i></span><span class="val">0.951</span></div>
+          <div class="bar"><span class="lbl">Decision Tree</span><span class="track"><i style="width:87.7%"></i></span><span class="val">0.877</span></div>
+        </div>
+      </div>
       <div>
-        <span class="tag">Web · JavaScript</span>
-        <h3>Habit Tracker</h3>
-        <p>A small calendar habit tracker in plain HTML, CSS and JavaScript, with no frameworks.</p>
+        <span class="tag">Machine learning · Healthcare</span>
+        <h3>Breast Cancer Diagnosis Prediction</h3>
+        <p>Predicts whether a breast tumour is malignant or benign from 30 cell-nucleus measurements, comparing five classifiers.</p>
         <ul>
-          <li>Month navigation; tap a day to mark it done</li>
-          <li>Live streak and best-streak counts</li>
-          <li>Progress saved in the browser</li>
+          <li>Wisconsin Diagnostic dataset: 569 tumours, stratified train/validation/test split</li>
+          <li>Model chosen on validation F1, then tested once</li>
+          <li>Best model (SVM): 98.8% test accuracy, 100% precision on malignant cases, ROC-AUC 1.00</li>
         </ul>
-        <div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
-        <div class="links"><a href="https://ayshamnur.github.io/habit-tracker/">Try it →</a><a href="https://github.com/ayshamnur/habit-tracker">View code →</a></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">matplotlib</span></div>
+        <div class="links"><a href="https://github.com/ayshamnur/COEN807-Breast-Cancer-ML-project">View code →</a></div>
       </div>
     </article>
   </div>
@@ -232,7 +250,7 @@
     <p class="lead">What I use to take an idea from a notebook to something people can use.</p>
     <div class="skills">
       <div class="skill"><h4>Machine learning &amp; NLP</h4><p>Python, PyTorch, scikit-learn, text classification, embeddings, topic modelling (BERTopic), retrieval and RAG, evaluation design, replicating research papers.</p></div>
-      <div class="skill"><h4>Backend &amp; tooling</h4><p>FastAPI, ChromaDB, sentence-transformers, Gradio, Docker, Git, Google Colab, Hugging Face.</p></div>
+      <div class="skill"><h4>Big data &amp; backend</h4><p>Apache Kafka, Apache Spark (MLlib), MongoDB, Streamlit, FastAPI, ChromaDB, Docker, Git, Hugging Face.</p></div>
       <div class="skill"><h4>Apps &amp; front end</h4><p>Swift and SwiftUI (MVVM), JavaScript, HTML and CSS, with Flutter in progress.</p></div>
     </div>
   </div>
